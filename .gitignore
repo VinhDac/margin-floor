@@ -1,0 +1,9 @@
+data/
+__pycache__/
+*.pdf
+site/
+send/
+report/*.aux
+report/*.log
+report/*.out
+report/numbers.tex

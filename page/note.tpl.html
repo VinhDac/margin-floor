@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The floor that forgot: a ten-year margin floor and 2008</title>
+<meta name="description" content="The Bank of England's three anti-procyclicality options for CCP margin, on one margin model: the ten-year floor forgets 2008. By Dac Vinh Nguyen.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The floor that forgot: a ten-year margin floor and 2008">
+<meta property="og:description" content="Three anti-procyclicality tools, seven ETFs, judged out of sample from 2018. By Dac Vinh Nguyen.">
+<meta property="og:url" content="https://vinhdac.github.io/notes/margin-floor/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f4ef; --paper2:#efece4; --ink:#1b2430; --soft:#3f4a58; --dim:#717b88; --rule:#d8d2c5;
+  --line:#1f6fb2; --short:#b5541c;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.58;-webkit-font-smoothing:antialiased}
+a{color:var(--line);text-decoration:none;border-bottom:1px solid rgba(31,111,178,.3)}
+a:hover{border-bottom-color:var(--line)}
+.num{font-family:var(--mono);font-size:.86em;letter-spacing:-.01em;white-space:nowrap}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+.wide{max-width:1000px;margin:0 auto;padding:0 16px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.hero{padding:56px 0 18px;border-bottom:1px solid var(--rule)}
+h1{font-weight:600;font-size:clamp(32px,5.4vw,58px);line-height:1.05;margin:14px 0 12px;max-width:15em}
+h1 em{font-style:italic;font-weight:500;color:var(--line)}
+.sub{font-size:20px;color:var(--soft);max-width:36em;margin:0 0 22px}
+.by{font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+.by a{color:var(--dim);border-bottom-color:var(--rule)}
+.book{margin:26px 0 6px}
+#win{width:100%;display:block;background:var(--paper2);border-radius:4px;touch-action:pan-y}
+#when{width:100%;margin:12px 0 0;accent-color:var(--ink)}
+.readout{font-family:var(--mono);font-size:13px;color:var(--soft);margin-top:8px;min-height:2.6em}
+.legend{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:4px}
+ol.findings{counter-reset:f;list-style:none;padding:0;margin:30px 0 8px}
+ol.findings li{counter-increment:f;position:relative;padding:0 0 16px 46px}
+ol.findings li::before{content:counter(f);position:absolute;left:0;top:2px;font:500 13px var(--mono);width:28px;height:28px;border:1px solid var(--rule);border-radius:50%;display:grid;place-items:center;color:var(--soft)}
+h2{font-weight:600;font-size:30px;line-height:1.15;margin:58px 0 10px}
+h2 .eyebrow{display:block;margin-bottom:6px}
+p{margin:0 0 14px}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:16px 0}
+th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--rule);vertical-align:baseline}
+th:first-child,td:first-child{text-align:left}
+thead th{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);border-bottom:1.5px solid var(--ink)}
+td.num{font-size:14.5px}
+.scroll{overflow-x:auto}
+ul.next{padding-left:20px}
+ul.next li{margin-bottom:8px}
+footer{margin:70px 0 0;padding:26px 0 60px;border-top:1px solid var(--rule);font-size:15px;color:var(--soft)}
+footer .by{display:block;margin-top:10px}
+@media (max-width:640px){
+  body{font-size:17.5px}
+  .hero{padding-top:34px}
+  h2{font-size:25px}
+  table{font-size:14.5px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">A note on CCP margin &middot; anti-procyclicality</div>
+    <h1>The floor that forgot: <em>a ten-year margin floor and 2008</em></h1>
+    <p class="sub">The Bank of England asks each CCP to use a buffer, a stress weight or a floor at ten-year volatility. Below, SPY's largest move each week, and the volatility a ten-year window sees. Slide the window and watch 2008 fall out.</p>
+    <div class="by">Dac Vinh Nguyen &middot; {{date}} &middot; <a href="{{repo_url}}">code and checks</a> &middot; <a href="{{pdf_url}}">the note as a PDF</a></div>
+  </div>
+  <div class="wide book">
+    <svg id="win" viewBox="0 0 900 340" role="img" aria-label="SPY's largest one-day move each week, and the volatility of a ten-year window ending on the chosen week"></svg>
+    <input id="when" type="range" min="0" step="1" aria-label="The week the ten-year window ends">
+    <div class="readout" id="readout"></div>
+    <div class="legend">grey: each week's largest one-day move &middot; shaded: the ten years the floor reads &middot; blue: its volatility &middot; orange: every day since 2007</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <ol class="findings">
+    <li><b>The ten-year floor forgets.</b> On 19 February 2020, SPY's ten-year volatility was <span class="num">{{vol20}}</span> a day, down from <span class="num">{{vol17}}</span> at the end of 2017: 2008 had left the window around {{leave08}}. March 2020 leaves it around {{leave20}}.</li>
+    <li><b>So it calms the long run and hardly the sharp call.</b> Peak over trough of SPY margin falls from <span class="num">{{none_pt}}</span> to <span class="num">{{floor_pt}}</span> with the floor; the largest 5-day rise only from <span class="num">{{none_up5}}</span> to <span class="num">{{floor_up5}}</span>.</li>
+    <li><b>Keep 2008 and 2020 is gentler.</b> A floor on the whole history since 2007 lifted SPY margin <span class="num">{{full_ep}}</span> times in 2020 instead of <span class="num">{{floor_ep}}</span>, for a mean margin of <span class="num">{{full_cost}}</span> instead of <span class="num">{{floor_cost}}</span>.</li>
+    <li><b>It is bought with coverage, and not everywhere.</b> Scaled to the floor's cost, the whole history breaches <span class="num">{{full_same}}</span> of days against <span class="num">{{floor_same}}</span>. On long Treasuries it barely helps (<span class="num">{{tlt_full_ep}}</span> against <span class="num">{{tlt_floor_ep}}</span>), and there the buffer is best at five days.</li>
+  </ol>
+
+  <h2><span class="eyebrow">1 &middot; the model</span>Three tools on one margin</h2>
+  <p>Daily log returns of seven ETFs standing in for cleared risk factors, <span class="num">{{days}}</span> days judged from 2 January 2018. Base margin for a day uses returns to the day before only: EWMA volatility (decay 0.97) times the 99% quantile of absolute standardised returns over the last 500 days. The buffer adds 25% and is spent while base margin is up 25% in 20 days, then refilled over 60 days. The stress weight puts 25% on the 99% move of the worst 250 days on record so far. The floor replaces base volatility by the plain ten-year standard deviation when that is higher; &ldquo;whole history&rdquo; is the same with every day since 2007. The statement leaves each CCP its own tolerance and asks it to weigh coverage, cost and reactivity: the table gives a measure of each.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>SPY, from 2018</th><th>mean</th><th>breaches</th><th>at floor's cost</th><th>top 5-day rise</th><th>peak/trough</th><th>2020 rise</th></tr></thead>
+    <tbody>{{t1_rows}}</tbody>
+  </table></div>
+
+  <h2><span class="eyebrow">2 &middot; why</span>The window weakens itself</h2>
+  <p>The statement says no weighting may weaken the ten-year window. A ten-year look-back drops a crisis ten years on, whether or not the next one has come. On 19 February 2020 the floor was binding, but on a volatility of <span class="num">{{vol20}}</span>, against <span class="num">{{full20}}</span> for the whole history: a floor under the calm of 2010 to 2019. The stress weight is the calmest tool on SPY (largest 5-day rise <span class="num">{{stress_up5}}</span>) because its stress set still holds 2008; built from 2010 on, 2020 lifts margin <span class="num">{{st10_ep}}</span> times and the 5-day rise is <span class="num">{{st10_up5}}</span>. What keeps a crisis in memory does the work.</p>
+
+  <h2><span class="eyebrow">3 &middot; by asset</span>Not one answer for every asset</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>2020 rise / top 5-day rise</th><th>no tool</th><th>buffer</th><th>stress</th><th>floor</th><th>whole history</th></tr></thead>
+    <tbody>{{t2_rows}}</tbody>
+  </table></div>
+  <p>On the euro the ten-year floor is already enough: the largest 5-day rise falls from <span class="num">{{fxe_none_up5}}</span> to <span class="num">{{fxe_floor_up5}}</span>. On long Treasuries the buffer gives the smallest 5-day rise, <span class="num">{{tlt_buffer_up5}}</span> against <span class="num">{{tlt_stress_up5}}</span> for the stress weight. A CCP that picks one tool for every product picks the wrong one for some.</p>
+
+  <h2><span class="eyebrow">4 &middot; how much it moves</span>Sensitivity</h2>
+  <p>SPY's 2020 rise, whole history against ten-year floor: {{sens}}. The order holds in each. The buffer turns on its trigger: spent at a rise of 10% in 10 days, SPY's 2020 rise is <span class="num">{{early_spy_ep}}</span> rather than <span class="num">{{buffer_ep}}</span>, and on long Treasuries its largest 5-day rise is <span class="num">{{early_tlt_up5}}</span> rather than <span class="num">{{tlt_buffer_up5}}</span>.</p>
+
+  <h2><span class="eyebrow">5 &middot; limits</span>What this is not</h2>
+  <ul class="next">
+    <li>Not a cleared portfolio: ETFs stand in for futures and repo, with one day of cover; no gilt repo data, no netting.</li>
+    <li>Not a calibrated model: base margin breaches {{base_lo}} to {{base_hi}} of days, not 1%, because a 99% quantile of 500 days sits between two observations. Every option shares that base.</li>
+    <li>The buffer's trigger and refill and the way the stress set is built are my choices; a CCP would set them with its own products in view.</li>
+  </ul>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Source: Bank of England, <a href="https://www.bankofengland.co.uk/paper/2026/ss/near-final-supervisory-statement-on-ccp-margin">near-final supervisory statement on CCP margin</a>, 16 November 2026. Data: Yahoo daily adjusted closes, not redistributed. <span class="num">{{checks}}</span> checks hold, and <span class="num">{{faults}}</span> faults planted in the code are caught by them.</p>
+    <span class="by">Dac Vinh Nguyen &middot; <a href="{{repo_url}}">{{repo}}</a> &middot; <a href="{{pdf_url}}">PDF</a></span>
+  </div>
+</footer>
+
+<script>
+const DATA = {{data_json}};
+{{script}}
+</script>
+</body>
+</html>

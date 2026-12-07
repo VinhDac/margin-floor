@@ -1,0 +1,71 @@
+\documentclass[10pt]{article}
+\input{style.tex}
+\begin{document}
+
+{\sffamily\bfseries\LARGE The floor that forgot: a ten-year margin floor and \given{2008}\par}
+\vspace{3pt}
+{\large The Bank of England's three anti-procyclicality options, on one margin model, \val{first} to \val{last}\par}
+\vspace{3pt}
+{\small\color{quiet}Dac Vinh Nguyen \quad\textbullet\quad \val{date}\par}
+{\small\color{quiet}code: \href{\val{repo-url}}{\val{repo}} \quad\textbullet\quad page: \href{\val{page-url}}{\val{page}}\par}
+\vspace{6pt}
+
+\begin{summary}
+The Bank's near-final statement on CCP margin (\given{16} November \given{2026}) asks each CCP to use at least one of three tools: a \given{25}\% buffer it may spend when margin rises fast, at least \given{25}\% weight on stressed observations, or a floor at the margin a \given{10}-year volatility gives (paragraph \given{3.10}). I ran all three on one margin model for seven ETFs, judged out of sample from \given{2018}. The floor is the one that looks like history and is not.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{The ten-year floor forgets.} On \given{19} February \given{2020}, SPY's ten-year volatility was \val{vol20} a day, down from \val{vol17} at the end of \given{2017}: \given{2008} had left the window around \val{leave08}. March \given{2020} leaves it around \val{leave20}.
+\item \textbf{So it calms the long run and hardly the sharp call.} Peak over trough of SPY margin falls from \val{none-pt} to \val{floor-pt} with the floor; the largest \given{5}-day rise only from \val{none-up5} to \val{floor-up5}.
+\item \textbf{Keep \given{2008} and \given{2020} is gentler.} A floor on the whole history since \given{2007} lifted SPY margin \val{full-ep} times in \given{2020} instead of \val{floor-ep}, for a mean margin of \val{full-cost} instead of \val{floor-cost}.
+\item \textbf{It is bought with coverage, and not everywhere.} Scaled to the floor's cost, the whole history breaches \val{full-same} of days against \val{floor-same}. On long Treasuries it barely helps (\val{tlt-full-ep} against \val{tlt-floor-ep}), and there the buffer is best at five days.
+\end{enumerate}
+\end{summary}
+
+\section{The model and the three tools}
+Daily log returns of seven ETFs standing in for cleared risk factors, \val{days} days judged from \given{2}~January \given{2018}. Base margin for day $t$ uses returns to the day before only: EWMA volatility (decay \given{0.97}) times the \given{99}\% quantile of absolute standardised returns over the last \given{500} days, one day of cover, for longs and shorts alike. The buffer adds \given{25}\% and is spent before the call rises while base margin is up \given{25}\% in \given{20} days, then refilled over \given{60} days. The stress weight puts \given{25}\% on the \given{99}\% move of the worst \given{250} days on record so far, never below base. The floor is base volatility replaced by the plain \given{10}-year standard deviation whenever that is higher; ``whole history'' is the same with every day since \given{2007}. Each CCP sets its own tolerance (\given{3.17}) and weighs coverage, cost and reactivity (\given{3.5} to \given{3.8}); the table gives a measure of each.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\heavyrule
+SPY, from \given{2018} & mean & breaches & at floor's cost & top \given{5}-day rise & peak/trough & \given{2020} rise \\
+\hline
+\val{t1-rows}
+\heavyrule
+\end{tabular}
+\end{center}
+\figlabel{Breaches: days the move beat the margin (target \given{1}\%). ``At floor's cost'': each option scaled by one constant to the floor's mean margin, chosen after the fact, only to compare. \given{2020} rise: highest margin from \given{19} February to \given{30} April over margin on \given{19} February.}
+
+\section{Why the floor forgets}
+\begin{minipage}{\linewidth}
+\includegraphics[width=\linewidth]{fig-window.pdf}
+\figlabel{SPY. Grey: each week's largest one-day move. Blue: volatility of the last \given{10} years of returns, known that week. Orange: of every return since \given{2007}. The dashed line is the day \given{2008}'s worst week leaves the ten-year window.}
+\end{minipage}
+
+The rule's own wording is that no weighting may weaken the \given{10}-year window (\given{3.15}). The window weakens itself. A ten-year look-back drops a crisis ten years on, whether or not the next one has come. By \given{19} February \given{2020} the floor was still binding, but on a volatility of \val{vol20}, against \val{full20} for the whole history: it was a floor under the calm of \given{2010} to \given{2019}. The same is true of the stress weight. It is the calmest tool on SPY (largest \given{5}-day rise \val{stress-up5}) because its stress set still holds \given{2008}; built from \given{2010} on, \given{2020} lifts margin \val{st10-ep} times and the \given{5}-day rise is \val{st10-up5}. What keeps a crisis in memory does the work, and the floor is the tool built to let it go.
+
+\section{Not one answer for every asset}
+\begin{center}\small
+\begin{tabular}{lccccc}
+\heavyrule
+\given{2020} rise / largest \given{5}-day rise & no tool & buffer & stress & floor & whole history \\
+\hline
+\val{t2-rows}
+\heavyrule
+\end{tabular}
+\end{center}
+\figlabel{Bold: the tool with the smallest \given{2020} rise for that asset.}
+
+On the euro the ten-year floor is already enough: the largest \given{5}-day rise falls from \val{fxe-none-up5} to \val{fxe-floor-up5}. On long Treasuries the whole history is almost the floor, and the buffer gives the smallest \given{5}-day rise, \val{tlt-buffer-up5} against \val{tlt-stress-up5} for the stress weight. A CCP that picks one tool for every product picks the wrong one for some.
+
+\section{How much the answer moves}
+SPY's \given{2020} rise, whole history against ten-year floor: \val{sens}. The order holds in each. The buffer turns on its trigger: spent at a rise of \given{10}\% in \given{10} days instead, SPY's \given{2020} rise is \val{early-spy-ep} rather than \val{buffer-ep}, and its edge on long Treasuries narrows: a largest \given{5}-day rise of \val{early-tlt-up5} rather than \val{tlt-buffer-up5}, against \val{tlt-stress-up5} for the stress weight.
+
+\section{What this is not}
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item Not a cleared portfolio: ETFs stand in for futures and repo, with one day of cover rather than a real margin period of risk; there are no gilt repo data here, and no netting.
+\item Not a calibrated model: base margin breaches \val{base-lo} to \val{base-hi} of days, not \given{1}\%, because a \given{99}\% quantile of \given{500} days sits between two observations. All options share that base, so the comparison stands; the levels do not.
+\item The buffer's trigger and refill and the way the stress set is built are my choices; a CCP would set them with its own products in view.
+\end{itemize}
+
+{\small\color{quiet}Source: Bank of England, \href{https://www.bankofengland.co.uk/paper/2026/ss/near-final-supervisory-statement-on-ccp-margin}{near-final supervisory statement on CCP margin}, \given{16} November \given{2026}. Data: Yahoo daily adjusted closes, not redistributed. \val{checks} checks hold, and \val{faults} faults planted in the code are caught by them.\par}
+
+\end{document}
